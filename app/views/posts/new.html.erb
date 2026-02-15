@@ -1,0 +1,31 @@
+<div class="container" style="max-width: 800px; margin: 50px auto; padding: 20px;">
+  <h1 style="margin-bottom: 30px;">Create New Post</h1>
+  
+  <%= form_with model: @post, local: true do |f| %>
+    <% if @post.errors.any? %>
+      <div style="background: #f8d7da; color: #721c24; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+        <h3 style="margin-top: 0;">Errors:</h3>
+        <ul>
+          <% @post.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div style="margin-bottom: 20px;">
+      <%= f.label :title, style: 'display: block; font-weight: bold; margin-bottom: 5px;' %>
+      <%= f.text_field :title, placeholder: 'Enter post title...', style: 'width: 100%; padding: 10px; font-size: 1.1em; border: 1px solid #ddd; border-radius: 5px;' %>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+      <%= f.label :content, style: 'display: block; font-weight: bold; margin-bottom: 5px;' %>
+      <%= f.text_area :content, rows: 15, placeholder: 'Write your post content here...', style: 'width: 100%; padding: 10px; font-size: 1em; border: 1px solid #ddd; border-radius: 5px; line-height: 1.6;' %>
+    </div>
+
+    <div style="margin-top: 30px;">
+      <%= f.submit 'Create Post', class: 'btn btn-primary', style: 'padding: 12px 30px; font-size: 1.1em; cursor: pointer;' %>
+      <%= link_to 'Cancel', posts_path, class: 'btn btn-secondary', style: 'padding: 12px 30px; font-size: 1.1em; margin-left: 10px; text-decoration: none;' %>
+    </div>
+  <% end %>
+</div>

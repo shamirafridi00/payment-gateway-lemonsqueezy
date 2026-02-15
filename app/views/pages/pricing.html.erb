@@ -1,0 +1,40 @@
+<div class="container" style="max-width: 1200px; margin: 50px auto;">
+  <h1 style="text-align: center; margin-bottom: 50px;">Choose Your Plan</h1>
+  
+  <% if user_signed_in? %>
+    <div style="text-align: center; margin-bottom: 30px;">
+      <!-- cspell:ignore titleize -->
+      <p style="font-size: 1.2em;">Current Plan: <strong><%= current_user.role.titleize %></strong></p>
+      <% if current_user.subscription_id.present? %>
+        <%= button_to 'Cancel Subscription', cancel_subscriptions_path, method: :post, class: 'btn btn-danger', data: { confirm: 'Are you sure?' } %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div style="display: flex; justify-content: space-around; gap: 30px;">
+    <% @plans.each do |plan| %>
+      <div style="border: 2px solid #ddd; border-radius: 10px; padding: 30px; flex: 1; text-align: center; <%= 'background: #f8f9fa;' if user_signed_in? && current_user.role == plan[:role] %>">
+        <h2><%= plan[:name] %></h2>
+        <p style="font-size: 2em; font-weight: bold; margin: 20px 0;"><%= plan[:price] %></p>
+        
+        <ul style="list-style: none; padding: 0; margin: 20px 0;">
+          <% plan[:features].each do |feature| %>
+            <li style="padding: 10px 0;">✓ <%= feature %></li>
+          <% end %>
+        </ul>
+        
+        <% if user_signed_in? %>
+          <% if current_user.role == plan[:role] %>
+            <button class="btn btn-secondary" disabled>Current Plan</button>
+          <% elsif plan[:variant_id].present? %>
+            <%= link_to 'Upgrade Now', new_subscription_path(variant_id: plan[:variant_id], plan_name: plan[:name]), class: 'btn btn-primary', style: 'padding: 15px 40px;' %>
+          <% else %>
+            <button class="btn btn-secondary" disabled>Free Plan</button>
+          <% end %>
+        <% else %>
+          <%= link_to 'Sign Up', new_user_registration_path, class: 'btn btn-success', style: 'padding: 15px 40px;' %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,18 @@
+<div class="container" style="max-width: 1000px; margin: 30px auto;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+    <h1>All Posts</h1>
+    <% if current_user.can_create_posts? %>
+      <%= link_to 'New Post', new_post_path, class: 'btn btn-primary' %>
+    <% else %>
+      <%= link_to 'Upgrade to Pro to Create Posts', pricing_path, class: 'btn btn-warning' %>
+    <% end %>
+  </div>
+
+  <% @posts.each do |post| %>
+    <div style="border: 1px solid #ddd; padding: 20px; margin-bottom: 20px; border-radius: 5px;">
+      <h2><%= link_to post.title, post %></h2>
+      <p style="color: #666;"><%= truncate(post.content, length: 200) %></p>
+      <small>By <%= post.user.email %> | <%= post.created_at.strftime('%B %d, %Y') %></small>
+    </div>
+  <% end %>
+</div>

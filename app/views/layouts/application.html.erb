@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>BlogPaymentApp</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+    
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background-color: #f5f5f5;
+      }
+      
+      .navbar {
+        background: #fff;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        padding: 15px 0;
+        margin-bottom: 0;
+      }
+      
+      .navbar-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 20px;
+      }
+      
+      .navbar-brand {
+        font-size: 1.5em;
+        font-weight: bold;
+        color: #007bff;
+        text-decoration: none;
+      }
+      
+      .navbar-links {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+      }
+      
+      .navbar-links a {
+        text-decoration: none;
+        color: #333;
+        padding: 8px 15px;
+        border-radius: 5px;
+        transition: background 0.3s;
+      }
+      
+      .navbar-links a:hover {
+        background: #f0f0f0;
+      }
+      
+      .btn {
+        display: inline-block;
+        padding: 10px 20px;
+        text-decoration: none;
+        border-radius: 5px;
+        border: none;
+        cursor: pointer;
+        font-size: 1em;
+        transition: all 0.3s;
+      }
+      
+      .btn-primary {
+        background: #007bff;
+        color: white;
+      }
+      
+      .btn-primary:hover {
+        background: #0056b3;
+      }
+      
+      .btn-secondary {
+        background: #6c757d;
+        color: white;
+      }
+      
+      .btn-secondary:hover {
+        background: #545b62;
+      }
+      
+      .btn-success {
+        background: #28a745;
+        color: white;
+      }
+      
+      .btn-success:hover {
+        background: #218838;
+      }
+      
+      .btn-warning {
+        background: #ffc107;
+        color: #333;
+      }
+      
+      .btn-warning:hover {
+        background: #e0a800;
+      }
+      
+      .btn-danger {
+        background: #dc3545;
+        color: white;
+      }
+      
+      .btn-danger:hover {
+        background: #c82333;
+      }
+      
+      .alert {
+        padding: 15px;
+        margin: 20px auto;
+        max-width: 1200px;
+        border-radius: 5px;
+      }
+      
+      .alert-success {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+      }
+      
+      .alert-danger {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+      }
+      
+      .alert-warning {
+        background: #fff3cd;
+        color: #856404;
+        border: 1px solid #ffeaa7;
+      }
+      
+      .user-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 15px;
+        font-size: 0.85em;
+        font-weight: bold;
+        margin-left: 10px;
+      }
+      
+      .badge-free {
+        background: #e9ecef;
+        color: #6c757d;
+      }
+      
+      .badge-pro {
+        background: #cfe2ff;
+        color: #084298;
+      }
+      
+      .badge-ultra {
+        background: #f8d7da;
+        color: #842029;
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <div class="navbar-container">
+        <div>
+          <%= link_to "BlogApp", root_path, class: "navbar-brand" %>
+        </div>
+        
+        <div class="navbar-links">
+          <%= link_to "Home", root_path %>
+          <%= link_to "All Posts", posts_path %>
+          <%= link_to "Pricing", pricing_path %>
+          
+          <% if user_signed_in? %>
+            <span style="color: #666;">
+              <%= current_user.email %>
+              <span class="user-badge badge-<%= current_user.role %>">
+                <%= current_user.role.upcase %>
+              </span>
+            </span>
+            <%= button_to "Logout", destroy_user_session_path, method: :delete, class: "btn btn-secondary", style: "padding: 8px 15px;" %>
+          <% else %>
+            <%= link_to "Login", new_user_session_path, class: "btn btn-primary" %>
+            <%= link_to "Sign Up", new_user_registration_path, class: "btn btn-success" %>
+          <% end %>
+        </div>
+      </div>
+    </nav>
+
+    <% if notice %>
+      <div class="alert alert-success">
+        <%= notice %>
+      </div>
+    <% end %>
+    
+    <% if alert %>
+      <div class="alert alert-danger">
+        <%= alert %>
+      </div>
+    <% end %>
+
+    <%= yield %>
+  </body>
+</html>

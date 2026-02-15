@@ -1,0 +1,50 @@
+<div class="container" style="max-width: 600px; margin: 50px auto; padding: 20px;">
+  <div style="text-align: center;">
+    <h1 style="margin-bottom: 30px;">Confirm Your Subscription</h1>
+    
+    <div style="border: 2px solid #007bff; border-radius: 10px; padding: 40px; background: #f8f9fa;">
+      <h2 style="color: #007bff; margin-bottom: 20px;"><%= params[:plan_name] %> Plan</h2>
+      
+      <div style="margin: 30px 0;">
+        <% if params[:plan_name] == 'Pro' %>
+          <p style="font-size: 2.5em; font-weight: bold; color: #28a745;">$9<span style="font-size: 0.5em;">/month</span></p>
+          <ul style="list-style: none; padding: 0; margin: 20px 0; text-align: left;">
+            <li style="padding: 10px 0; border-bottom: 1px solid #ddd;">✓ Read all blog posts</li>
+            <li style="padding: 10px 0; border-bottom: 1px solid #ddd;">✓ Create unlimited posts</li>
+            <li style="padding: 10px 0; border-bottom: 1px solid #ddd;">✓ Pro badge on your profile</li>
+            <li style="padding: 10px 0;">✓ Priority support</li>
+          </ul>
+        <% elsif params[:plan_name] == 'Ultra' %>
+          <p style="font-size: 2.5em; font-weight: bold; color: #dc3545;">$19<span style="font-size: 0.5em;">/month</span></p>
+          <ul style="list-style: none; padding: 0; margin: 20px 0; text-align: left;">
+            <li style="padding: 10px 0; border-bottom: 1px solid #ddd;">✓ All Pro features</li>
+            <li style="padding: 10px 0; border-bottom: 1px solid #ddd;">✓ Edit & Delete any post</li>
+            <li style="padding: 10px 0; border-bottom: 1px solid #ddd;">✓ Add comments to posts</li>
+            <li style="padding: 10px 0; border-bottom: 1px solid #ddd;">✓ Manage all comments</li>
+            <li style="padding: 10px 0;">✓ Premium support</li>
+          </ul>
+        <% end %>
+      </div>
+
+      <%= form_with url: subscriptions_path, method: :post, local: true, data: { turbo: false } do %>
+        <%= hidden_field_tag :variant_id, params[:variant_id] %>
+        <%= hidden_field_tag :plan_name, params[:plan_name] %>
+        
+        <div style="margin-top: 30px;">
+          <%= submit_tag 'Proceed to Checkout', class: 'btn btn-primary', style: 'padding: 15px 50px; font-size: 1.2em; cursor: pointer;' %>
+        </div>
+      <% end %>
+      
+      <div style="margin-top: 20px;">
+        <%= link_to 'Cancel', pricing_path, style: 'color: #666; text-decoration: none;' %>
+      </div>
+      
+      <div style="margin-top: 30px; padding: 20px; background: #fff; border-radius: 5px; text-align: left;">
+        <p style="margin: 0; font-size: 0.9em; color: #666;">
+          <strong>Note:</strong> You'll be redirected to LemonSqueezy secure checkout page. 
+          After successful payment, your account will be automatically upgraded.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
